@@ -487,8 +487,6 @@ Stdlib Library
 *Notes:*
 * _The constant `PATH_MAX` is defined in `<limits.h>`_
 * _The directory functions support `.` and `..` in the `path` parameter string._
-* _The `getcwd` function returns the system path for the current working directory in a buffer.  If the input parameter `buf` is `NULL`, then `getcwd` allocates a buffer for the return value. The caller should free the buffer when finished._
-* _The `makepath` function will allocate a buffer and create a valid absolute path from the input `path` string within that buffer, but does not verify that the new path actually exists. The caller should free the buffer when finished._
 * _Additional details about the directory functions can be found on the [ELFC Detailed Information](ELFC.md) page._
 
 **OS-Dependent Functions**
