@@ -502,8 +502,10 @@ Stdlib Directory Functions
 * `mkdir` will create a directory named `path`. If the directory is created it returns `0`, if not it returns `-1`.
 * `rmdir` will remove an empty directory named `path`. If the directory is removed it returns `0`, if not it returns `-1`. If a directory is not empty `rmdir` will return `-1`.
 * `chdir` will change the current directory to the one indicated by `path`.  If the directory is changed, it returns `0`, if not changed it returns `-1`.
-* `getcwd` returns the current working directory in a buffer `buf` of `size` characters.  If the size of the current working directory exceeds `size` then a `NULL` is returned.  If `buf` is `NULL`, the `size` parameter is ignored and `getcwd` will allocate a buffer of `PATH_MAX` size, copy the current working directory into it, and return a pointer to the buffer.  The caller should then `free` the  buffer pointer when done.
-* `makepath` allocates a buffer and creates an absolute path string in the buffer based on the `path` string. The `path` string is treated as a relative path, unless it begins with a `\` (slash), then it is treated as an absolute path.  The `makepath` function does not require that the input `path` string actually exist, nor does it validate the created absolute path in the buffer exists.  The `makepath` function will return a pointer to the buffer or `NULL` if an error occurred.  The caller should `free` the buffer when done.
+* `getcwd` returns the current working directory in a buffer `buf` of `size` characters.  If the size of the current working directory exceeds `size` then a `NULL` is returned.
+* If `buf` is `NULL`, the `size` parameter is ignored and `getcwd` will allocate a buffer of `PATH_MAX` size, copy the current working directory into it, and return a pointer to the buffer.  The caller should then `free` the  buffer pointer when done.
+* `makepath` allocates a buffer and creates an absolute path string in the buffer based on the `path` string. The `path` string is treated as a relative path, unless it begins with a `\` (slash), then it is treated as an absolute path.
+* The `makepath` function does not require that the input `path` string actually exist, nor does it validate the created absolute path in the buffer exists.  The `makepath` function will return a pointer to the buffer or `NULL` if an error occurred.  The caller should `free` the buffer when done.
 
 *Notes:*
 * _The constant `PATH_MAX` is defined in `<limits.h>`_
