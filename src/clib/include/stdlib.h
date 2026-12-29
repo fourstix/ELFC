@@ -198,6 +198,13 @@ int unlink(char *path);
 int lseek(int fd, int offset, int whence);
 off_t lseek32(int fd, off_t offset, int whence);
 
+/* unistd directory functions */
+int mkdir(char *path);
+int rmdir(char *path);
+int chdir(char *path);
+char *getcwd(char *buf, size_t size);
+char *makepath(char *path);
+
 /* OS-dependent functions */
 char *_getstr(char *buf);
 int _putstr(const char *s);

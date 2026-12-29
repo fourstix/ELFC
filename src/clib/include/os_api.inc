@@ -9,6 +9,9 @@ O_SEEK:       equ    030fh             ; seek to file position
 O_CLOSE:      equ    0312h             ; close file
 O_DELETE:     equ    0318h             ; delete a file
 O_RENAME:     equ    031bh             ; rename a file
+O_MKDIR:      equ    0321h             ; make directory
+O_CHDIR:      equ    0324h             ; change directory
+O_RMDIR:      equ    0327h             ; remove directory
 O_TYPE:       equ    0330h             ; console character output
 O_MSG:        equ    0333h             ; console string output
 O_READKEY:    equ    0336h             ; console character input

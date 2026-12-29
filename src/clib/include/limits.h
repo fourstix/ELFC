@@ -14,4 +14,10 @@
 #define USHRT_MAX  65535
 #define UINT_MAX   65535
 
+/* maximum size of io string with null */
+#define LINE_MAX   256
+
+/* maximum size of system path with null */
+#define PATH_MAX   129
+
 #endif
