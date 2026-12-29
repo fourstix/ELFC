@@ -27,6 +27,14 @@ Design Goals
 * Implement the code generation functions first, migrate to the latest version of SubC and then work on implementing the C libraries.
 * Extend the SubC code to cover additional C keywords and functions.
 
+Supported Operating Systems
+----------------------------
+The ELFC cross compiler can run on either Windows or Linux.  ElfC produces binaries for the following target operating systems:
+* [Elf/OS](https://github.com/rileym65/ElfosV5) v5.1.1 by Mike Riley
+* [Mini/DOS](https://github.com/dmadole/MiniDOS-kernel) v4.3.6 by David Madole
+* [Elf-DOS](https://github.com/arhefner/ELF-DOS) v1.3 by Tony Hefner
+
+
 Release 1
 ----------
 
@@ -379,7 +387,9 @@ New features
 * The compiler options `-i` and `l` were added to add directories to the list for include files and libraries. (Thanks to Tony Hefner for adding these options.)
 * The `dirent` library was added to list directory entries. Kudos to Tony Hefner for contributing this library.
 * Added the `offsetof` macro to the standard library.
-
+* Added the *unistd* directory functions to `stdlib`.
+* Added *POSIX* constants `PATH_MAX` and `LINE_MAX` to `limits.h`.
+s
 Changes
 ------------
 * The ElfIO library was renamed to the MinIO library
@@ -403,6 +413,8 @@ Issues Fixed
 ------------
 * Fixed issue where the unary `&` (address of) operator gave an error when used on an array member of a structure or union.
 * Fixed issue where the unary `&` (address of) operator gave an error when used before a function name. (It should be ignored by spec.)
+* Fixed an issue where an array in a structure was not properly interpreted as an lvalue.
+* Fixed an issue where argc and argv were not properly set for a program running in Mini/DOS.
 
 
 Stdlib Library
@@ -463,6 +475,21 @@ Stdlib Library
 *Notes:*
 * _The header file <unistd.h> is empty except for `#include <stdlib.h>`_
 * _The type `off_t` is an int32 structure used by the Math32 library_
+
+**Directory Functions**
+
+* int mkdir(char \*path);
+* int rmdir(char \*path);
+* int chdir(char \*path);
+* char \*getcwd(char \*buf, size_t size);
+* char \*makepath(char \*path);
+
+*Notes:*
+* _The constant `PATH_MAX` is defined in `<limits.h>`_
+* _The directory functions support `.` and `..` in the `path` parameter string._
+* _The `getcwd` function returns the system path for the current working directory in a buffer.  If the input parameter `buf` is `NULL`, then `getcwd` allocates a buffer for the return value. The caller should free the buffer when finished._
+* _The `makepath` function will allocate a buffer and create a valid absolute path from the input `path` string within that buffer, but does not verify that the new path actually exists. The caller should free the buffer when finished._
+* _Additional details about the directory functions can be found on the [ELFC Detailed Information](ELFC.md) page._
 
 **OS-Dependent Functions**
 
