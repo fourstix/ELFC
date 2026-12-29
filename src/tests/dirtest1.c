@@ -1,14 +1,14 @@
 /*
  * Test the dirent library on Elf/OS or ELF-DOS
  *
- *   dirtest [path]
+ *   dirtest1 [path]
  *
  * Lists the directory (the current directory without a path), then
  * checks the error cases, reading two directories at the same time
  * with other directory operations in between, and rewinddir.
  *
- * Build with: elfc dirtest.c     for Elf/OS
- *             elfc -E dirtest.c  for ELF-DOS
+ * Build with: elfc dirtest1.c     for Elf/OS
+ *             elfc -E dirtest1.c  for ELF-DOS
  */
 #include <stdlib.h>
 #include <stdio.h>
