@@ -387,7 +387,7 @@ New features
 * The compiler options `-i` and `l` were added to add directories to the list for include files and libraries. (Thanks to Tony Hefner for adding these options.)
 * The `dirent` library was added to list directory entries. Kudos to Tony Hefner for contributing this library.
 * Added the `offsetof` macro to the standard library.
-* Added the *unistd* directory functions to `stdlib`.
+* Added the *POSIX* directory functions to `stdlib`.
 * Added *POSIX* constants `PATH_MAX` and `LINE_MAX` to `limits.h`.
 
 Changes
@@ -459,7 +459,7 @@ Stdlib Library
 * int min(int a, int b);
 * int max(int a, int b);
 
-**The following unistd.h file functions are included in the ElfC stdlib C library.**
+**The following unistd.h low level file functions are included in the ElfC stdlib C library.**
 
 **Low Level File Functions**
 
@@ -475,6 +475,8 @@ Stdlib Library
 *Notes:*
 * _The header file <unistd.h> is empty except for `#include <stdlib.h>`_
 * _The type `off_t` is an int32 structure used by the Math32 library_
+
+**The following unistd.h POSIX directory functions are included in the ElfC stdlib C library.**
 
 **POSIX Directory Functions**
 

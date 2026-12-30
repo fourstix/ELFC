@@ -479,6 +479,25 @@ The following functions were omitted from the ElfC stdlib C library.
 * *The _strtou32_ function in mathu32 library provides equivalent function to _strtoul_.*
 * *The system function has no equivalent in Elf/OS or Mini/DOS.*
 
+Stdlib Modified Functions
+-------------------------
+*  Because long types are not supported, `lseek` takes two int arguments for the offset, and returns an int value, 0  for success or -1 for error.
+*  The `lseek32` function uses the int32 struct type `off_t`and can be used for file sizes greater than 32KB, up to 2GB.
+* `itox` and `itou` are available to convert int values to hexadecimal and unsigned integer ASCII strings.
+
+POSIX Directory Functions
+---------------------------
+* `mkdir` will create a directory named `path`. If the directory is created it returns `0`, if not it returns `-1`.
+* `rmdir` will remove an empty directory named `path`. If the directory is removed it returns `0`, if not it returns `-1`. If a directory is not empty `rmdir` will return `-1`.
+* `chdir` will change the current directory to the one indicated by `path`.  If the directory is changed, it returns `0`, if not changed it returns `-1`.
+* `getcwd` returns the current working directory in a buffer `buf` of `size` characters.  If the size of the current working directory exceeds `size` then a `NULL` is returned.
+* If `buf` is `NULL`, `getcwd` will ignore the `size` parameter and allocate a buffer of `PATH_MAX` size containing the current working directory, and return a pointer to the buffer.  The caller should then `free` the  buffer pointer when done.
+* The `fullpath` function returns a pointer to a buffer containing the full path to the root based on the `path` string, or `NULL` if an error occurred. The `path` string is treated as a relative path, unless it begins with a `\` (slash), then it is treated as an absolute path.
+* The `fullpath` function does not require that the input `path` string actually exist, nor does it validate the full path created in the buffer exists.    Since `fullpath` allocates the memory for the buffer, the caller should `free` the buffer memory when done.
+
+*Notes:*
+* _The constant `PATH_MAX` is defined in `<limits.h>`_
+* _The directory functions support `.` (current directory) and `..` (parent directory) in the `path` parameter string._
 
 Unsupported Stdio Functions
 ----------------------------
@@ -490,26 +509,6 @@ The following functions were omitted from the ElfC stdio C library.
 * int setbuf(FILE\* stream, char \*buf);
 
 *Note: Elf/OS and Mini/DOS use their own buffering, and do not allow streams to be reassigned.*
-
-Stdlib Modified Functions
--------------------------
-*  Because long types are not supported, `lseek` takes two int arguments for the offset, and returns an int value, 0  for success or -1 for error.
-*  The `lseek32` function uses the int32 struct type `off_t`and can be used for file sizes greater than 32KB, up to 2GB.
-* `itox` and `itou` are available to convert int values to hexadecimal and unsigned integer ASCII strings.
-
-Stdlib Directory Functions
----------------------------
-* `mkdir` will create a directory named `path`. If the directory is created it returns `0`, if not it returns `-1`.
-* `rmdir` will remove an empty directory named `path`. If the directory is removed it returns `0`, if not it returns `-1`. If a directory is not empty `rmdir` will return `-1`.
-* `chdir` will change the current directory to the one indicated by `path`.  If the directory is changed, it returns `0`, if not changed it returns `-1`.
-* `getcwd` returns the current working directory in a buffer `buf` of `size` characters.  If the size of the current working directory exceeds `size` then a `NULL` is returned.
-* If `buf` is `NULL`, the `size` parameter is ignored and `getcwd` will allocate a buffer of `PATH_MAX` size, copy the current working directory into it, and return a pointer to the buffer.  The caller should then `free` the  buffer pointer when done.
-* The `fullpath` function returns a pointer to a buffer containing the full path to the root based on the `path` string, or `NULL` if an error occurred. The `path` string is treated as a relative path, unless it begins with a `\` (slash), then it is treated as an absolute path.
-* The `fullpath` function does not require that the input `path` string actually exist, nor does it validate the full path created in the buffer exists.    Since `fullpath` allocates the memory for the buffer, the caller should `free` the buffer memory when done.
-
-*Notes:*
-* _The constant `PATH_MAX` is defined in `<limits.h>`_
-* _The directory functions support `.` (current directory) and `..` (parent directory) in the `path` parameter string._
 
 Stdio Modified Functions
 -------------------------
