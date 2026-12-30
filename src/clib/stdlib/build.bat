@@ -39,13 +39,13 @@
 ..\elfc -L rmdir.c
 ..\elfc -L chdir.c
 ..\elfc -L getcwd.c
-..\elfc -L makepath.c
+..\elfc -L fullpath.c
 
-type _env_read_line.prg _env_split_line.prg _fdinit.prg _fildes.prg _getch.prg _getstr.prg > stdlib.lib
-type _init.prg _putch.prg _putstr.prg _rename.prg _systime.prg abort.prg >> stdlib.lib
+type _env_read_line.prg _env_split_line.prg _fdinit.prg _fildes.prg _getch.prg  > stdlib.lib
+type _getstr.prg _init.prg _putch.prg _putstr.prg _rename.prg _systime.prg abort.prg >> stdlib.lib
 type atexit.prg atoi.prg bsearch.prg calloc.prg chdir.prg close.prg creat.prg >> stdlib.lib
-type div.prg exit.prg free.prg getcwd.prg getenv.prg itoa.prg itou.prg itox.prg >> stdlib.lib
-type lseek.prg lseek32.prg makepath.prg malloc.prg mkdir.prg open.prg qsort.prg >> stdlib.lib
+type div.prg exit.prg free.prg fullpath.prg getcwd.prg getenv.prg itoa.prg itou.prg >> stdlib.lib
+type itox.prg lseek.prg lseek32.prg malloc.prg mkdir.prg open.prg qsort.prg >> stdlib.lib
 type rand.prg read.prg realloc.prg rmdir.prg setenv.prg unlink.prg unsetenv.prg >> stdlib.lib
 type write.prg >> stdlib.lib
 

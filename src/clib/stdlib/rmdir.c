@@ -6,7 +6,7 @@
 
 /* define only extern procedures required */
 #pragma             extrn Cerrno
-#pragma             extrn Cmakepath
+#pragma             extrn Cfullpath
 #pragma             extrn Cfree
 
 
@@ -23,7 +23,7 @@ int rmdir(char *path) {
   }
 
   /* resolve any dots in path */
-  p = makepath(path);
+  p = fullpath(path);
 
   /* if NULL we ran out of memory */
   if(!p) {

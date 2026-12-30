@@ -19,7 +19,7 @@
  * created from the path name relative to the current
  * working directory
  */
-char* makepath(char* path) {
+char* fullpath(char* path) {
   char* cwd;
 	int bufferlen;
 	int rplen;

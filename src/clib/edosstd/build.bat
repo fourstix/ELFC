@@ -42,14 +42,14 @@
 ..\elfc -L rmdir.c
 ..\elfc -L chdir.c
 ..\elfc -L getcwd.c
-..\elfc -L makepath.c
+..\elfc -L fullpath.c
 
 type _conecho.prg _conin.prg _env_read_line.prg _env_split_line.prg _fdinit.prg _fildes.prg > edosstd.lib
 type _getch.prg _getstr.prg _heapinit.prg _init.prg _putch.prg _putstr.prg >> edosstd.lib
 type _rename.prg _systime.prg abort.prg atexit.prg atoi.prg bsearch.prg >> edosstd.lib
-type calloc.prg chdir.prg close.prg creat.prg div.prg exit.prg free.prg >> edosstd.lib
+type calloc.prg chdir.prg close.prg creat.prg div.prg exit.prg free.prg fullpath.prg >> edosstd.lib
 type getcwd.prg getenv.prg itoa.prg itou.prg itox.prg lseek.prg lseek32.prg >> edosstd.lib
-type makepath.prg malloc.prg mkdir.prg open.prg qsort.prg rand.prg read.prg realloc.prg >> edosstd.lib
+type malloc.prg mkdir.prg open.prg qsort.prg rand.prg read.prg realloc.prg >> edosstd.lib
 type rmdir.prg setenv.prg unlink.prg unsetenv.prg write.prg >> edosstd.lib
 
 rem modules from the ELF-DOS SDK that are part of this library

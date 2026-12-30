@@ -4,7 +4,7 @@
 
 /* define only extern procedures required */
 #pragma             extrn Cerrno
-#pragma             extrn Cmakepath
+#pragma             extrn Cfullpath
 #pragma             extrn Cfree
 
 
@@ -20,7 +20,7 @@ int chdir(char *path) {
   }
 
   /* resolve any dots in path */
-  p = makepath(path);
+  p = fullpath(path);
 
   /* if NULL we ran out of memory */
   if(!p) {
@@ -52,7 +52,7 @@ int chdir(char *path) {
       errno = EACCES;
   }
 
-  /* free the allocated memory from makepath */
+  /* free the allocated memory from fullpath */
   free(p);
 
   return result;

@@ -203,7 +203,7 @@ int mkdir(char *path);
 int rmdir(char *path);
 int chdir(char *path);
 char *getcwd(char *buf, size_t size);
-char *makepath(char *path);
+char *fullpath(char *path);
 
 /* OS-dependent functions */
 char *_getstr(char *buf);
