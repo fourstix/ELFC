@@ -476,13 +476,13 @@ Stdlib Library
 * _The header file <unistd.h> is empty except for `#include <stdlib.h>`_
 * _The type `off_t` is an int32 structure used by the Math32 library_
 
-**Directory Functions**
+**POSIX Directory Functions**
 
 * int mkdir(char \*path);
 * int rmdir(char \*path);
 * int chdir(char \*path);
 * char \*getcwd(char \*buf, size_t size);
-* char \*makepath(char \*path);
+* char \*fullpath(char \*path);
 
 *Notes:*
 * _The constant `PATH_MAX` is defined in `<limits.h>`_
