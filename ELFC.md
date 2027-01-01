@@ -375,7 +375,7 @@ The following statement and preprocessor directive were added to SubC by ElfC to
 Library Compiler Option
 ------------------------
 
-* The new `-L` ElfC option will compile and assemble a C source file into a prg file defining an Elf/OS (Mini/DOS) library procedure.
+* The new `-L` ElfC option will compile and assemble a C source file into a prg file defining an Elf/OS (Mini/DOS or Elf_DOS) library procedure.
 
 * The source file should contain a public function with same name as the file name of the C file. If no public function in the file matches the file name, an error will be generated.
 
@@ -385,11 +385,11 @@ Library Compiler Option
 
 * The entry point function's public name will be suppressed to prevent duplication of the procedure name when assembling.
 
-* The prg produced by the assembler can then be incorporated into a library for Elf/OS or Mini/DOS.
+* The prg produced by the assembler can then be incorporated into a library for Elf/OS, Mini/DOS or Elf-DOS.
 
 * The file can contain public functions and public labels. These will be available in the procedure, along with the procedure function name.
 
-* An Elf/OS (Mini/DOS) library is created by concatenating multiple procedure prg files.
+* An Elf/OS (Mini/DOS or Elf-DOS) library is created by concatenating multiple procedure prg files.
 
 Example:
 
@@ -406,7 +406,7 @@ When compiled with:
 ```
 ..\elfc -L cstime.c
 ```
-Will produce the file cstime.prg that can be concatenated into an Elf/OS (Mini/DOS) library, such as time.lib. The library can then be linked to a C program to provide the `cstime` function.
+Will produce the file cstime.prg that can be concatenated into an Elf/OS (Mini/DOS or Elf-DOS) library, such as time.lib. The library can then be linked to a C program to provide the `cstime` function.
 ```
 type systime.prg asctime.prg cstime.prg > time.lib
 ```
@@ -477,7 +477,7 @@ The following functions were omitted from the ElfC stdlib C library.
 * *The _divi32_ function in math32 library provides equivalent function to _ldiv_.*
 * *The _absi32_ function in math32 library provides equivalent function to _labs_.*
 * *The _strtou32_ function in mathu32 library provides equivalent function to _strtoul_.*
-* *The system function has no equivalent in Elf/OS or Mini/DOS.*
+* *The system function has no equivalent in Elf/OS, Mini/DOS or Elf-DOS.*
 
 Stdlib Modified Functions
 -------------------------
@@ -508,7 +508,7 @@ The following functions were omitted from the ElfC stdio C library.
 * int setvbuf(FILE\* stream, char \*buf, int mode, int size);
 * int setbuf(FILE\* stream, char \*buf);
 
-*Note: Elf/OS and Mini/DOS use their own buffering, and do not allow streams to be reassigned.*
+*Note: Elf/OS, Mini/DOS and Elf-DOS use their own buffering, and do not allow streams to be reassigned.*
 
 Stdio Modified Functions
 -------------------------
@@ -573,7 +573,7 @@ int example(int count, ...) {
 Environment
 -----------
 
-The setenv(), getenv(), and unsetenv() functions are supported on Elf/OS and Mini/DOS. The src/examples folder includes a set of utilities for managing the environment from the command line.
+The setenv(), getenv(), and unsetenv() functions are supported on Elf/OS, Mini/DOS and Elf-DOS. The src/examples folder includes a set of utilities for managing the environment from the command line.
 
 * **export** This command is used to set a value for an environment variable. The command `export USER="John Q. Public"` sets the USER environment variable as shown. If no value is provided following the '=' sign, then the variable value is set to the empty string.
 
@@ -741,7 +741,7 @@ Strftime Conversions
 
 Dirent Library
 --------------
-**The dirent library lists directories. Including _dirent.h_ links _dirent.lib_ in an Elf/OS program, or _edosdir.lib_ in an ELF-DOS program (`-E` option).**
+**The dirent library lists directories. Including _dirent.h_ links _dirent.lib_ in an Elf/OS or Mini/DOS  program, or _edosdir.lib_ in an ELF-DOS program (`-E` option).**
 
 * DIR \*opendir(const char \*path)
 * struct dirent \*readdir(DIR \*dirp)
@@ -750,7 +750,7 @@ Dirent Library
 
 ```c
 struct dirent {
-  char          d_name[NAME_MAX + 1]; /* file name, NAME_MAX is 19 on Elf/OS and 127 on ELF-DOS */
+  char          d_name[NAME_MAX + 1]; /* file name, NAME_MAX is 19 on Elf/OS and Mini/DOS, 127 on ELF-DOS */
   unsigned char d_attr;               /* _A_RDONLY, _A_HIDDEN, _A_SYSTEM, _A_SUBDIR, _A_ARCH, _A_EXEC */
   unsigned int  d_ino;                /* first allocation unit or cluster */
   struct _dword d_size;               /* file size, same as the math32 uint32_t */
@@ -801,7 +801,7 @@ int main(int argc, char **argv) {
 * readdir returns hidden files. The entry it returns is overwritten by the next call to readdir on the same DIR.
 * Any number of directories may be open at once, and other file operations may be done between calls to readdir.
 * Entries may be read ahead, so a file added or removed after opendir or rewinddir may or may not be returned, as POSIX allows.
-* Elf/OS: an open directory uses one of the C library's file descriptors. The size of a file is found from its allocation unit chain; `d_size` is 0 for a directory. The Elf/OS executable flag is returned as `_A_EXEC`. Elf/OS directories have no `.` or `..` entries.
+* Elf/OS (Mini/DOS): an open directory uses one of the C library's file descriptors. The size of a file is found from its allocation unit chain; `d_size` is 0 for a directory. The Elf/OS (Mini/DOS) executable flag is returned as `_A_EXEC`. Elf/OS (Mini/DOS) directories have no `.` or `..` entries.
 * ELF-DOS: a path may begin with a drive letter, and may be relative to that drive's current directory. `"C:"` and `"."` also name a current directory and `"C:/"` a root directory. A subdirectory has `.` and `..` entries, the root directory has none, and volume labels are never returned.
 
 
@@ -1060,7 +1060,7 @@ Details about the ElfC 32-bit floating point implementation can be found on the 
 Pre-Defined Macros
 -------------------
 * The `__ELFC__` macro is defined to identify the compiler for conditional compilation.
-* If `_ELFCLIB_` is defined, C code is compiled for an Elf/OS library procedure.
+* If `_ELFCLIB_` is defined, C code is compiled for an Elf/OS (Mini/DOS) library procedure.
 * If `_STGROM_`  is defined, assembly code to support STG ROM breakpoints is created.
 * If `_MAXMON_` is defined, assembly code to support MAXMON ROM breakpoints is created.
 * The `BRKPT` macro inserts assembly code in the code file to invoke the break point handler, when `_STGROM_` or `_MAXMON_` is defined.

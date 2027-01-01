@@ -1,5 +1,5 @@
 # ELFC
-A C compiler for a CDP1802 based microcomputer running Elf/OS or Mini/DOS.  ElfC is based on SubC written by Nils M Holms.
+A C compiler for a CDP1802 based microcomputer running Elf/OS, Mini/DOS or Elf-DOS .  ElfC is based on SubC written by Nils M Holms.
 
 Documentation
 ---------------
@@ -12,15 +12,15 @@ Installation
 * Unzip the file elfc_r384.zip into the desired directory.
 * Copy the file `hello.c` into the directory.
 * Use the command *elfc hello.c* to compile the `hello.c` to `hello.elfos`
-* Transfer the `hello.elfos` file to a microcomputer running Elf/OS or Mini/DOS.
+* Transfer the `hello.elfos` file to a microcomputer running Elf/OS, Mini/DOS or Elf-DOS.
 * Make the file executable using the *chmod +x hello.elfos* command
 * Run the command *hello.elfos* to view the "Hello, World!" message
 
 Design Goals
 -------------
-* Use the [Asm/02](https://github.com/fourstix/Asm-02) assembler and the [Link/02](https://github.com/fourstix/Link-02) linker to produce CDP1802 binary code to run as an Elf/OS or Mini/DOS program
+* Use the [Asm/02](https://github.com/fourstix/Asm-02) assembler and the [Link/02](https://github.com/fourstix/Link-02) linker to produce CDP1802 binary code to run as an Elf/OS, Mini/DOS or Elf-DOS program
 * Create a library based on Mike Riley's [Library/02](https://github.com/rileym65/Library-02) standard library.
-* Target both Elf/OS and Mini/DOS as a platform.
+* Target Elf/OS, Mini/DOS and Elf-DOS as a platform.
 * Target Windows and Linux as the development platform (cross-compiler)
 * Use an expression stack similar to the one implemented in Mike Riley's Fortran/02 program.
 * Minimize changes to basic SubC compiler code and prefer changes to the code generation and library code functions.
@@ -29,9 +29,9 @@ Design Goals
 
 Supported Operating Systems
 ----------------------------
-The ELFC cross compiler can run on either Windows or Linux.  ElfC produces binaries for the following target operating systems:
+The ELFC cross compiler runs on either Windows or Linux.  ElfC can produce binary files for the following target operating systems:
 * [Elf/OS](https://github.com/rileym65/ElfosV5) v5.1.1 by Mike Riley
-* [Mini/DOS](https://github.com/dmadole/MiniDOS-kernel) v4.3.6 by David Madole
+* [Mini/DOS](https://github.com/dmadole/MiniDOS-kernel) v4.3.7 by David Madole
 * [Elf-DOS](https://github.com/arhefner/ELF-DOS) v1.3 by Tony Hefner
 
 
@@ -55,7 +55,7 @@ The compiler supports the [Asm/02](https://github.com/fourstix/Asm-02) and [Link
 
 The C runtime module `crt0` now holds the start-up code for the program.  The start up code now pushes the expected command line arguments for `main` onto the stack (`int argc` and `char **argv`) and then calls the main function.
 
-An additional compiler option `-L` will compile and assemble Elf/OS (Min/iDOS) library modules from C files.
+An additional compiler option `-L` will compile and assemble Elf/OS (Min/DOS or Elf-DOS) library modules from C files.
 
 The stdlib, stdio, ctype, and string C libraries are supported as described in the book [Practical Compiler Construction](https://www.t3x.org/reload/index.html) by Nils M Holms.
 
@@ -80,7 +80,7 @@ This release passes all the functional tests from the [Experimental version of S
 Version 2
 ----------
 
-* Version 2 implements the code generation functions required to compile a C file and assemble the resulting CDP1802 assembly and link code files into a binary program for the Elf/OS (Mini/DOS) operating system.
+* Version 2 implements the code generation functions required to compile a C file and assemble the resulting CDP1802 assembly and link code files into a binary program for the Elf/OS (Mini/DOS or Elf-DOS) operating system.
 
 * The assembler [Asm/02]((https://github.com/fourstix/Asm-02)) and linker [Link/02](https://github.com/fourstix/Link-02) are now invoked with the same path as the compiler.  The C library files and header files are located in the same manner, so that the preprocessor commands `#include <header.h>` and `#include "header.h"` work as expected.
 
@@ -137,7 +137,7 @@ More information about unsupported library functions and header files can be fou
 
 Compiler Option Changes
 -----------------------
-* Added the `-L` (Library) ElfC option to compile and assemble a C source file into a prg file defining an Elf/OS (Mini/DOS) library procedure.
+* Added the `-L` (Library) ElfC option to compile and assemble a C source file into a prg file defining an Elf/OS (Mini/DOS or Elf-DOS) library procedure.
 
 * The `-N` (No libraries) option compiles without the stdio and stdlib C libraries.  The user should supply the _init() function that is called by ElfC before the main function.
 
@@ -376,7 +376,7 @@ Compiler Option Changes
 
 Release 3.8
 -----------
-Release 3.8 adds support to compile binaries for the [ELF-DOS](https://github.com/arhefner/ELF-DOS) 1802 operating system.  The `-E` option will cause ELFC to compile and link a program for ELF-DOS that uses runtime and standard library modules for ELF-DOS.  The ELFIO library was renamed to the MinIO library and the `-M` option was updated to support ELF-DOS as well as the Elf/OS.  Many thanks to Tony Hefner for providing the compiler support for ELF-DOS.
+Release 3.8 adds support to compile binaries for the [ELF-DOS](https://github.com/arhefner/ELF-DOS) 1802 operating system.  The `-E` option will cause ELFC to compile and link a program for ELF-DOS that uses runtime and standard library modules for ELF-DOS.  The ELFIO library was renamed to the MinIO library and the `-M` option was updated to support ELF-DOS as well as the Elf/OS and Mini/DOS.  Many thanks to Tony Hefner for providing the compiler support for ELF-DOS.
 
 New features
 ------------
@@ -536,7 +536,7 @@ Stdio Library
 * size_t fwrite(const void \*p, size_t size, size_t count, FILE \*f);
 * int fflush(FILE \*f);
 
-*Note: Elf/OS and Mini/DOS use a write through buffer, so the fflush function is implemented as a NOP (No Operation) function*
+*Note: Elf/OS, Mini/DOS and Elf-DOS all use a write through buffer, so the fflush function is implemented as a NOP (No Operation) function*
 
 **Formatted Output**
 
@@ -716,7 +716,7 @@ struct tm {
 * int  utctime(struct tm \*tp);
 
 *Notes:*
-* Elf/OS v5 and Mini/DOS do not provide API for the time_t or clock_t variables nor is there support for timezone information, but they do support the current time through kernel API.
+* Elf/OS and Mini/DOS do not provide API for the time_t or clock_t variables nor is there support for timezone information, but they do support the current time through kernel API.
 * Library functions that provide the clock or system time variables are not supported.
 * The ElfC time library supports modified time functions that use the standard C time structure instead of the clock time or system time variables.
 * The systime(struct tm \*tp) and utctime(struct tm \*tp) populate a time structure with values obtained from the kernel.
@@ -879,7 +879,7 @@ Dirent Library
 --------------
 **The dirent library lists directories.**
 
-Including _dirent.h_ links _dirent.lib_ in an Elf/OS program, or _edosdir.lib_ in an ELF-DOS program (`-E` option).**
+Including _dirent.h_ links _dirent.lib_ in an Elf/OS or Mini/DOS program, or _edosdir.lib_ in an ELF-DOS program (`-E` option).**
 
 The *dirent* library provides the following functions and defines the _dirent_ structure.
 * DIR \*opendir(const char \*path)
@@ -889,7 +889,7 @@ The *dirent* library provides the following functions and defines the _dirent_ s
 
 ```c
 struct dirent {
-  char          d_name[NAME_MAX + 1]; /* file name, NAME_MAX is 19 on Elf/OS and 127 on ELF-DOS */
+  char          d_name[NAME_MAX + 1]; /* file name, NAME_MAX is 19 on Elf/OS and Mini/DOS, 127 on ELF-DOS */
   unsigned char d_attr;               /* _A_RDONLY, _A_HIDDEN, _A_SYSTEM, _A_SUBDIR, _A_ARCH, _A_EXEC */
   unsigned int  d_ino;                /* first allocation unit or cluster */
   struct _dword d_size;               /* file size, same as the math32 uint32_t */
